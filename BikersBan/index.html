@@ -29,9 +29,45 @@
     a:hover {
       text-decoration: underline;
     }
+    :root {
+  --primary: #FFD700; /* Changed to Yellow (Gold) */
+  --dark: #222;
+  --light: #f9f9f9;
+  --gray: #666;
+  --shadow: rgba(0,0,0,0.15);
+}
+
+/* Header */
+
+header h1 {
+  font-size: 3.5rem;
+  margin-bottom: 0.3em;
+  color: var(--primary);  /* Now yellow */
+  text-shadow: 0 0 8px rgba(0,0,0,0.7);
+}
+
+/* Button in header */
+
+header .btn {
+  background: var(--primary);  /* Yellow */
+  padding: 15px 40px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: inline-block;
+  box-shadow: 0 6px 15px var(--primary);
+  transition: background 0.3s ease;
+  color: #222;  /* Dark text on yellow */
+}
+
+header .btn:hover {
+  background: #e6c200; /* Darker yellow on hover */
+  box-shadow: 0 8px 20px #e6c200;
+}
+
     header {
       position: relative;
-      background: url('https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1600&q=80') no-repeat center/cover;
+      background: url('https://img.freepik.com/free-photo/dirt-bike-workshop_23-2151493411.jpg?semt=ais_hybrid&w=740&q=80') no-repeat center/cover;
       color: white;
       padding: 140px 20px 80px;
       text-align: center;
