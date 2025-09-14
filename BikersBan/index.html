@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BikersBarn - Bike Servicing & Modification</title>
+  <style>
+    :root {
+      --primary: #ff5722;
+      --dark: #222;
+      --light: #f9f9f9;
+      --gray: #666;
+      --shadow: rgba(0,0,0,0.15);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin:0; 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.5;
+    }
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    header {
+      position: relative;
+      background: url('https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1600&q=80') no-repeat center/cover;
+      color: white;
+      padding: 140px 20px 80px;
+      text-align: center;
+      overflow: hidden;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 0;
+    }
+    header .content {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: auto;
+    }
+    header h1 {
+      font-size: 3.5rem;
+      margin-bottom: 0.3em;
+      color: var(--primary);
+      text-shadow: 0 0 8px rgba(0,0,0,0.7);
+    }
+    header p {
+      font-size: 1.3rem;
+      margin-bottom: 1.5em;
+      text-shadow: 0 0 6px rgba(0,0,0,0.6);
+    }
+    header .btn {
+      background: var(--primary);
+      padding: 15px 40px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: inline-block;
+      box-shadow: 0 6px 15px var(--primary);
+      transition: background 0.3s ease;
+    }
+    header .btn:hover {
+      background: #e64a19;
+      box-shadow: 0 8px 20px #e64a19;
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    h2 {
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 40px;
+      font-weight: 700;
+      font-size: 2.2rem;
+    }
+
+    /* Pricing Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 4px 10px var(--shadow);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 18px 20px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+    th {
+      background: #ffe5d1;
+      font-weight: 700;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Features */
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      justify-content: center;
+    }
+    .feature {
+      background: white;
+      flex: 1 1 45%;
+      min-width: 280px;
+      padding: 25px 20px;
+      border-left: 6px solid var(--primary);
+      border-radius: 8px;
+      box-shadow: 0 3px 10px var(--shadow);
+      transition: transform 0.3s ease;
+    }
+    .feature:hover {
+      transform: translateY(-8px);
+    }
+    .feature h3 {
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Steps */
+    .steps {
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+      flex-wrap: wrap;
+      max-width: 900px;
+      margin: auto;
+    }
+    .step {
+      background: #fff3ee;
+      flex: 1 1 30%;
+      min-width: 250px;
+      border-radius: 12px;
+      padding: 25px 20px;
+      text-align: center;
+      box-shadow: 0 3px 12px var(--shadow);
+      transition: box-shadow 0.3s ease;
+    }
+    .step:hover {
+      box-shadow: 0 8px 20px var(--primary);
+    }
+    .step h3 {
+      font-weight: 700;
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+      gap: 20px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      height: 160px;
+      object-fit: cover;
+      box-shadow: 0 4px 15px var(--shadow);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Testimonials */
+    .testimonials {
+      max-width: 800px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    .testimonial {
+      background: white;
+      border-left: 6px solid var(--primary);
+      padding: 25px 25px 25px 30px;
+      box-shadow: 0 3px 10px var(--shadow);
+      font-style: italic;
+      position: relative;
+    }
+    .testimonial strong {
+      display: block;
+      margin-top: 15px;
+      font-weight: 700;
+      font-style: normal;
+      color: var(--dark);
+      text-align: right;
+    }
+    .testimonial::before {
+      content: "“";
+      font-size: 5rem;
+      color: var(--primary);
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      opacity: 0.2;
+      font-family: serif;
+    }
+
+    /* FAQ */
+    .faq {
+      max-width: 700px;
+      margin: auto;
+    }
+    .faq-item {
+      margin-bottom: 15px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px var(--shadow);
+      overflow: hidden;
+    }
+    .faq-item h4 {
+      background: var(--primary);
+      color: white;
+      padding: 15px 20px;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-item h4 span {
+      font-size: 1.4rem;
+      transition: transform 0.3s ease;
+    }
+    .faq-item p {
+      padding: 15px 20px;
+      display: none;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--gray);
+    }
+    .faq-item.active p {
+      display: block;
+    }
+    .faq-item.active h4 span {
+      transform: rotate(45deg);
+    }
+
+    /* Contact form */
+    #booking {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 30px 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 18px var(--shadow);
+    }
+    #booking h2 {
+      margin-bottom: 25px;
+      font-size: 2rem;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    input, textarea {
+      padding: 12px 15px;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      resize: vertical;
+      transition: border-color 0.3s ease;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 6px var(--primary);
+    }
+    button {
+      background: var(--primary);
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 15px var(--primary);
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #e64a19;
+      box-shadow: 0 8px 20px #e64a19;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 20px 10px;
+      font-size: 0.9rem;
+      margin-top: 50px;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      header h1 {
+        font-size: 2.5rem;
+      }
+      header p {
+        font-size: 1rem;
+      }
+      .features .feature {
+        flex: 1 1 100%;
+      }
+      .steps {
+        flex-direction: column;
+        gap: 30px;
+      }
+      .step {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="content">
+    <h1>BikersBarn Pune</h1>
+    <p>Expert Motorbike Servicing & Modification | At Your Doorstep</p>
+    <a href="#booking" class="btn">Book a Service</a>
+  </div>
+</header>
+
+<section>
+  <h2>Our Pricing</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Service</th>
+        <th>Bike Type</th>
+        <th>Price (₹)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Basic Servicing</td><td>100cc - 125cc</td><td>299</td></tr>
+      <tr><td>Full Servicing</td><td>150cc - 250cc</td><td>499</td></tr>
+      <tr><td>Royal Enfield Service</td><td>Classic 350/500</td><td>699</td></tr>
+      <tr><td>Chain & Brake Service</td><td>All Models</td><td>199</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Why Choose Us?</h2>
+  <div class="features">
+    <div class="feature">
+      <h3>🛠️ Certified Technicians</h3>
+      <p>All our mechanics are background-verified and professionally trained to handle all bike models.</p>
+    </div>
+    <div class="feature">
+      <h3>🚀 Fast Doorstep Service</h3>
+      <p>We value your time. Our expert mechanics come to your home within 60 minutes of booking.</p>
+    </div>
+    <div class="feature">
+      <h3>✅ Transparent Pricing</h3>
+      <p>No hidden charges. Pay only for the services and parts you receive.</p>
+    </div>
+    <div class="feature">
+      <h3>📞 24x7 Customer Support</h3>
+      <p>Call or message us anytime for queries or booking assistance.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>How It Works</h2>
+  <div class="steps">
+    <div class="step">
+      <h3>1️⃣ Book Online</h3>
+      <p>Choose your service and convenient time slot.</p>
+    </div>
+    <div class="step">
+      <h3>2️⃣ Expert Service</h3>
+      <p>Our skilled mechanic visits your location and services your bike.</p>
+    </div>
+    <div class="step">
+      <h3>3️⃣ Ride Safe & Happy</h3>
+      <p>Enjoy your freshly serviced bike with a smile.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1601233491296-dbea3590a7a3?auto=format&fit=crop&w=800&q=80" alt="Bike Repair" />
+    <img src="https://images.unsplash.com/photo-1602326432764-5e2e3c90dba9?auto=format&fit=crop&w=800&q=80" alt="Bike Modification" />
+    <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=800&q=80" alt="Motorbike Service" />
+  </div>
+</section>
+
+<section>
+  <h2>Testimonials</h2>
+  <div class="testimonials">
+    <div class="testimonial">
+      <p>"Amazing service at home. The mechanic was polite and fast!"</p>
+      <strong>- Akshay, Pune</strong>
+    </div>
+    <div class="testimonial">
+      <p>"Affordable, trustworthy, and quick. Highly recommend BikersBarn."</p>
+      <strong>- Priya, Kothrud</strong>
+    </div>
+    <div class="testimonial">
+      <p>"My bike runs smoother than ever after their full servicing."</p>
+      <strong>- Ramesh, Shivaji Nagar</strong>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq">
+    <div class="faq-item">
+      <h4>What areas do you cover? <span>+</span></h4>
+      <p>We currently service Pune city and suburbs with fast doorstep bike servicing.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Do you provide genuine parts? <span>+</span></h4>
+      <p>Yes, we use 100% genuine parts for all replacements and modifications.</p>
+    </div>
+    <div class="faq-item">
+      <h4>How can I book a service? <span>+</span></h4>
+      <p>Simply fill the booking form below or call our customer support number.</p>
+    </div>
+  </div>
+</section>
+
+<section id="booking">
+  <h2>Book Your Service</h2>
+  <form id="contactForm" action="mailto:your-email@example.com" method="post" enctype="text/plain">
+    <input type="text" name="name" placeholder="Full Name" required />
+    <input type="email" name="email" placeholder="Email Address" required />
+    <input type="tel" name="phone" placeholder="Phone Number" pattern="[0-9]{10}" required />
+    <textarea name="message" rows="5" placeholder="Your bike model, service required & preferred date/time" required></textarea>
+    <button type="submit">Submit Booking</button>
+  </form>
+</section>
+
+<footer>
+  &copy; 2025 BikersBarn Pune | Designed by You
+</footer>
+
+<script>
+  // FAQ toggle logic
+  document.querySelectorAll('.faq-item h4').forEach((el) => {
+    el.addEventListener('click', () => {
+      const parent = el.parentElement;
+      parent.classList.toggle('active');
+    });
+  });
+
+  // Form submission notice (mailto may open email client)
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    alert('Your booking request will be sent via your email client. Please confirm and send.');
+  });
+</script>
+
+</body>
+</html>
